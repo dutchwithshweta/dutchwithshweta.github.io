@@ -379,10 +379,11 @@
       font-family: 'Playfair Display', serif; font-style: italic;
       font-size: clamp(20px, 2.5vw, 28px); color: var(--white);
       line-height: 1.55; max-width: 780px; position: relative; z-index: 1;
-      margin-bottom: 28px;
+      margin-bottom: 28px; transition: opacity .4s ease;
     }
     .love-featured-author {
       display: flex; align-items: center; gap: 16px; position: relative; z-index: 1;
+      transition: opacity .4s ease;
     }
     .lf-avatar {
       width: 52px; height: 52px; border-radius: 50%;
@@ -839,17 +840,17 @@
         <p>Real students. Real words. No filters.</p>
       </div>
 
-      <!-- Featured testimonial, EDIT: quote, name, context -->
+      <!-- Featured testimonial: rotates automatically via JS (see featuredTestimonials array at bottom) -->
       <div class="love-featured">
-        <p class="love-featured-quote">
+        <p class="love-featured-quote" id="featuredQuote">
           "Shweta is an amazing Dutch teacher. Thanks to her guidance, I passed my A2 Inburgering exams with ease. She truly cares about her students' success and always goes the extra mile. Highly recommend her to anyone looking to learn Dutch."
         </p>
-        <div class="love-featured-author">
-          <div class="lf-avatar"><img src="KM.jpg" alt="Karthik Mahadevan"></div>
+        <div class="love-featured-author" id="featuredAuthor">
+          <div class="lf-avatar" id="featuredAvatar"><img src="KM.jpg" alt="Karthik Mahadevan"></div>
           <div class="lf-name">
             <div class="lf-stars">★★★★★</div>
-            <strong>Karthik Mahadevan</strong>
-            <span>Passed A2 Inburgering exam</span>
+            <strong id="featuredName">Karthik Mahadevan</strong>
+            <span id="featuredContext">Passed A2 Inburgering exam</span>
           </div>
         </div>
       </div>
@@ -1153,6 +1154,62 @@
         if (!isOpen) item.classList.add('open');
       });
     });
+
+    // Rotating featured testimonial, cycles through several students instead of always showing the same one
+    const featuredTestimonials = [
+      {
+        quote: "Shweta is an amazing Dutch teacher. Thanks to her guidance, I passed my A2 Inburgering exams with ease. She truly cares about her students' success and always goes the extra mile. Highly recommend her to anyone looking to learn Dutch.",
+        img: "KM.jpg", name: "Karthik Mahadevan", context: "Passed A2 Inburgering exam"
+      },
+      {
+        quote: "I cannot recommend Shweta highly enough for Dutch lessons. Her methodical and structured approach made all the difference in my learning. She has a real talent for breaking down complex grammar and vocabulary into clear, manageable steps, which helped me build confidence lesson by lesson.",
+        img: "Mohana.jpg", name: "Mohana", context: "Passed her Dutch exams"
+      },
+      {
+        quote: "Shweta Ma'am is an excellent Dutch teacher who made learning the language truly enjoyable. Clear, well-structured classes. She explains with patience, connects lessons to real-life Dutch culture, and motivates you to speak with confidence.",
+        img: "https://cdn.testimonial.to/testimonials/3220dbb1-2321-4d99-8f5a-5a023baba6da/avatar", name: "Anupam Kochar", context: "Dutch learner"
+      },
+      {
+        quote: "I am incredibly grateful for the opportunity to learn Dutch with Shweta. Her teaching style is both engaging and effective. She explains concepts clearly and is always patient in revisiting them whenever needed.",
+        img: "https://cdn.testimonial.to/testimonials/76c0e0eb-891b-4f22-97f5-a40c6ecd474d/avatar", name: "Nivedita Kumbhojkar", context: "Dutch learner"
+      },
+      {
+        quote: "I completed my Dutch A0–A2 levels with Shweta and her teaching made the language feel approachable and enjoyable right from the start. Her explanations were always clear and she had a way of simplifying even the trickiest grammar rules.",
+        img: null, initials: "SS", name: "Shailaja Shah", context: "Completed A0→A2"
+      }
+    ];
+
+    const fQuote = document.getElementById('featuredQuote');
+    const fAuthor = document.getElementById('featuredAuthor');
+    const fAvatar = document.getElementById('featuredAvatar');
+    const fName = document.getElementById('featuredName');
+    const fContext = document.getElementById('featuredContext');
+
+    let featuredIndex = Math.floor(Math.random() * featuredTestimonials.length);
+
+    function renderFeatured(idx) {
+      const t = featuredTestimonials[idx];
+      fQuote.textContent = '"' + t.quote + '"';
+      fName.textContent = t.name;
+      fContext.textContent = t.context;
+      fAvatar.innerHTML = t.img ? `<img src="${t.img}" alt="${t.name}">` : t.initials;
+    }
+
+    function rotateFeatured() {
+      fQuote.style.opacity = 0;
+      fAuthor.style.opacity = 0;
+      setTimeout(() => {
+        featuredIndex = (featuredIndex + 1) % featuredTestimonials.length;
+        renderFeatured(featuredIndex);
+        fQuote.style.opacity = 1;
+        fAuthor.style.opacity = 1;
+      }, 400);
+    }
+
+    if (fQuote) {
+      renderFeatured(featuredIndex);
+      setInterval(rotateFeatured, 7000);
+    }
   </script>
 
 </body>
