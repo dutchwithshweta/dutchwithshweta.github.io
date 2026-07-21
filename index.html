@@ -219,13 +219,10 @@
       color: var(--dark); letter-spacing: -0.025em; margin-bottom: 32px;
     }
     .about-pullquote em { color: var(--rust); font-style: normal; display: block; }
-    .about-color-block {
-      display: flex; gap: 8px; margin-bottom: 32px;
-    }
-    .acb { height: 8px; border-radius: 4px; }
-    .acb-1 { width: 60px; background: var(--rust); }
-    .acb-2 { width: 40px; background: var(--teal); }
-    .acb-3 { width: 80px; background: var(--yellow); }
+    .section-divider { display: flex; width: 100%; height: 10px; }
+    .section-divider .sd-rust   { background: var(--rust);   flex: 3; }
+    .section-divider .sd-teal   { background: var(--teal);   flex: 2; }
+    .section-divider .sd-yellow { background: var(--yellow); flex: 4; }
 
     .about-right p { font-size: 16px; color: var(--mid); line-height: 1.8; margin-bottom: 18px; }
     .about-right p strong { color: var(--dark); font-weight: 500; }
@@ -234,8 +231,8 @@
       border-radius: 10px; padding: 18px 22px; margin-bottom: 18px;
       font-size: 16px; color: var(--dark); line-height: 1.7; font-weight: 500;
     }
-    .addon-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
-    .addon-card { border-radius: 14px; padding: 18px 22px; }
+    .addon-grid { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .addon-card { border-radius: 14px; padding: 16px 18px; flex: 1 1 150px; }
     .addon-card strong {
       display: block; font-family: 'Poppins', sans-serif; font-weight: 800;
       font-size: 14.5px; letter-spacing: 0.4px; margin-bottom: 4px;
@@ -655,15 +652,7 @@
         <div class="about-left">
           <div class="about-photo-wrap">
             <div class="about-photo-frame">
-              <!-- EDIT: Replace placeholder with your photo:
-                   <img src="shweta.jpg" alt="Shweta" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
-              -->
-              <div class="photo-ph">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-                  <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-                </svg>
-                <p>Add your photo here</p>
-              </div>
+              <img src="Profheadshot.JPG" alt="Shweta" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
             </div>
           </div>
           <span class="eyebrow">About Me</span>
@@ -671,11 +660,6 @@
           <div class="about-pullquote">
             IF I CAN DO IT,<br>
             <em>SO CAN YOU.</em>
-          </div>
-          <div class="about-color-block">
-            <div class="acb acb-1"></div>
-            <div class="acb acb-2"></div>
-            <div class="acb acb-3"></div>
           </div>
           <div class="about-badge-row">
             <!-- EDIT: Badges -->
@@ -710,6 +694,11 @@
 
       </div>
     </div>
+    <div class="section-divider">
+      <div class="sd-rust"></div>
+      <div class="sd-teal"></div>
+      <div class="sd-yellow"></div>
+    </div>
   </section>
 
   <!-- ── Who It's For ── -->
@@ -728,7 +717,7 @@
           </div>
         </div>
         <p class="audience-intro">
-          The course covers A0–A2 Dutch: everything you need to hold your own in daily life, and to pass the Inburgering exam. It's for people who are serious about actually using Dutch, not just studying it.
+          The course covers A0–A2 Dutch: everything you need to hold your own in daily life, and to pass the Inburgering exam. It's designed to help you actually use Dutch, not just study it.
         </p>
       </div>
 
@@ -821,7 +810,7 @@
           "Shweta is an amazing Dutch teacher. Thanks to her guidance, I passed my A2 Inburgering exams with ease. She truly cares about her students' success and always goes the extra mile. Highly recommend her to anyone looking to learn Dutch."
         </p>
         <div class="love-featured-author">
-          <div class="lf-avatar">KM</div>
+          <div class="lf-avatar"><img src="KM.jpg" alt="Karthik Mahadevan"></div>
           <div class="lf-name">
             <div class="lf-stars">★★★★★</div>
             <strong>Karthik Mahadevan</strong>
@@ -1010,7 +999,7 @@
           <span class="eyebrow">Get in Touch</span>
           <!-- EDIT: Contact headline and intro -->
           <h2>READY TO<br>START YOUR<br>DUTCH JOURNEY?</h2>
-          <p>Drop me a message and I'll get back to you within 24 hours. No pressure, just a conversation about whether this course is the right fit for you.</p>
+          <p>Drop me a message and I'll get back to you as soon as possible. No pressure, just a conversation about whether this course is the right fit for you.</p>
 
           <!-- EDIT: Your contact details -->
           <div class="contact-detail">
