@@ -512,6 +512,11 @@
     .footer-links a:hover { color: rgba(255,255,255,0.8); }
     .footer-copy { font-size: 12px; width: 100%; text-align: center; margin-top: 16px; }
   </style>
+<script data-goatcounter="https://dutchwithshweta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  // Count key actions as events in GoatCounter
+  window.gcEvent = function (path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {} };
+</script>
 </head>
 <body>
 
@@ -1230,5 +1235,14 @@
     }
   </script>
 
+<script>
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('mailto:') === 0) gcEvent('click-email', 'Email link');
+    else if (h === '#contact' || /enquire/i.test(a.textContent)) gcEvent('click-enquire', 'Enquire button: ' + a.textContent.trim());
+  });
+  document.addEventListener('submit', function (e) { if (e.target.matches('form')) gcEvent('submit-enquiry-form', 'Enquiry form sent'); });
+</script>
 </body>
 </html>
